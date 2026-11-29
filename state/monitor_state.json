@@ -7452,13 +7452,6 @@
       "history": [
         {
           "code": "source_checked",
-          "url": "https://www.chromehearts.com/sitemap_index.xml",
-          "reason": "sitemap",
-          "source": "",
-          "at": "2026-11-27T19:45:16+00:00"
-        },
-        {
-          "code": "source_checked",
           "url": "https://www.chromehearts.com/sitemap_0.xml",
           "reason": "sitemap",
           "source": "",
@@ -10949,6 +10942,13 @@
           "reason": "robots",
           "source": "",
           "at": "2026-11-29T03:05:53+00:00"
+        },
+        {
+          "code": "paused",
+          "url": "https://www.chromehearts.com/",
+          "reason": "403/429 도메인 대기 중: 추가 탐색을 건너뜁니다",
+          "source": "",
+          "at": "2026-11-29T03:08:22+00:00"
         }
       ],
       "source_first": true,
