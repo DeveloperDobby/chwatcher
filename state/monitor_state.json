@@ -5535,13 +5535,13 @@
       "status": "ok"
     },
     "ch-boxers-leggings": {
-      "last_checked_at": "2026-12-01T23:48:28+00:00",
-      "duration_seconds": 1.33,
-      "last_success_at": "2026-12-01T23:48:28+00:00",
-      "consecutive_failures": 0,
-      "last_error": "",
+      "last_checked_at": "2026-12-01T23:52:58+00:00",
+      "duration_seconds": 1.19,
+      "last_success_at": "2026-12-01T23:52:13+00:00",
+      "consecutive_failures": 1,
+      "last_error": "HTTPSConnectionPool(host='www.chromehearts.com', port=443): Read timed out. (read timeout=0.15006876799816382)",
       "alerted": false,
-      "actual_interval_seconds": 45.49,
+      "actual_interval_seconds": 45.41,
       "status": "ok"
     },
     "ch-intimates": {
@@ -6443,7 +6443,7 @@
       "candidates": {
         "https://www.chromehearts.com/baccarat": {
           "url": "https://www.chromehearts.com/baccarat",
-          "title": "Baccarat",
+          "title": ".",
           "kind": "category",
           "status": "configured",
           "sources": [
