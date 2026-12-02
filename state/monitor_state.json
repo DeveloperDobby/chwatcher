@@ -471,10 +471,14 @@
         "5268577bc02f0c1bfb30df3854d8fba4": {
           "title": "Hoodie",
           "url": "https://www.chromehearts.com/hoodie"
+        },
+        "20c3ec170f6a011ffd9bb9b1cf9e7b9d": {
+          "title": "Hat",
+          "url": "https://www.chromehearts.com/hat"
         }
       },
-      "last_count": 5,
-      "updated_at": "2026-11-18T16:59:18+00:00",
+      "last_count": 6,
+      "updated_at": "2026-12-02T19:00:28+00:00",
       "initialized": true,
       "snapshot": {
         "65a2dd7a2d087f5c9d7180d1002edb40": {
@@ -496,6 +500,10 @@
         "50eb628d5a2d2b0c3e6ce9d80ecdb2a7": {
           "title": "Socks",
           "url": "https://www.chromehearts.com/socks"
+        },
+        "20c3ec170f6a011ffd9bb9b1cf9e7b9d": {
+          "title": "Hat",
+          "url": "https://www.chromehearts.com/hat"
         }
       }
     },
@@ -531,9 +539,18 @@
     },
     "ch-extra-hat": {
       "mode": "catalog",
-      "seen": {},
-      "last_count": 0,
-      "updated_at": "2026-10-28T15:06:45+00:00",
+      "seen": {
+        "b89fdd83b0ef96dd4858bb174cdeac04": {
+          "title": "TRUCKER HAT",
+          "url": "https://www.chromehearts.com/hat/trucker-hat/196451F3FOSZ02E.html",
+          "status": "available",
+          "present": true,
+          "miss_count": 0,
+          "last_seen_at": "2026-12-02T19:00:55+00:00"
+        }
+      },
+      "last_count": 1,
+      "updated_at": "2026-12-02T19:00:55+00:00",
       "initialized": true
     },
     "ch-extra-hoodie": {
@@ -802,7 +819,72 @@
       "updated_at": "2026-12-02T18:46:31+00:00"
     }
   },
-  "pending_notifications": [],
+  "pending_notifications": [
+    {
+      "id": 94,
+      "monitor": {
+        "id": "ch-discovery",
+        "name": "Chrome Hearts 새 링크",
+        "url": "https://www.chromehearts.com/"
+      },
+      "event": {
+        "kind": "item",
+        "key": "20c3ec170f6a011ffd9bb9b1cf9e7b9d",
+        "title": "Hat",
+        "url": "https://www.chromehearts.com/hat",
+        "observed_at": "2026-12-02T19:00:28+00:00",
+        "_notification_id": 94
+      }
+    },
+    {
+      "id": 95,
+      "monitor": {
+        "id": "ch-extra-hat",
+        "name": "Chrome Hearts hat",
+        "url": "https://www.chromehearts.com/hat"
+      },
+      "event": {
+        "kind": "new_product",
+        "key": "b89fdd83b0ef96dd4858bb174cdeac04",
+        "pid": "196451F3FOSZ02E",
+        "title": "TRUCKER HAT",
+        "url": "https://www.chromehearts.com/hat/trucker-hat/196451F3FOSZ02E.html",
+        "price": "",
+        "image": "",
+        "status": "available",
+        "observed_at": "2026-12-02T19:00:55+00:00",
+        "_notification_id": 95
+      }
+    },
+    {
+      "id": 96,
+      "monitor": {
+        "id": "variant-42d220a0a53f0c35",
+        "name": "Chrome Hearts 사이즈 Korea",
+        "url": "https://www.chromehearts.com/hat/trucker-hat/196451F3FOSZ02E.html"
+      },
+      "event": {
+        "kind": "variant",
+        "pid": "196451F3FOSZ02E",
+        "title": "TRUCKER HAT",
+        "color": "",
+        "size": "",
+        "options": {},
+        "status": "available",
+        "quantity": null,
+        "quantity_kind": "undisclosed",
+        "quantity_source": "",
+        "locale": "page",
+        "url": "https://www.chromehearts.com/hat/trucker-hat/196451F3FOSZ02E.html",
+        "lookup_url": "",
+        "last_known_status": "available",
+        "last_seen_at": "2026-12-02T19:00:59+00:00",
+        "previous_status": null,
+        "observed_at": "2026-12-02T19:00:59+00:00",
+        "_notification_id": 96
+      }
+    }
+  ],
   "tracked_products": {
     "www.chromehearts.com:162006CRYXXX271": {
       "pid": "162006CRYXXX271",
@@ -1291,7 +1373,7 @@
           "url": "https://www.chromehearts.com/baccarat/decanter/174131CRYXXX013.html",
           "lookup_url": "",
           "last_known_status": "available",
-          "last_seen_at": "2026-12-02T18:42:53+00:00"
+          "last_seen_at": "2026-12-02T19:00:57+00:00"
         }
       },
       "sources": {
@@ -1300,12 +1382,12 @@
       },
       "baseline_complete": true,
       "notify_initial": false,
-      "last_checked_at": "2026-12-02T18:51:58+00:00",
+      "last_checked_at": "2026-12-02T19:00:57+00:00",
       "options": {
         "notify_on_sold_out": false,
         "notify_on_restock": true
       },
-      "last_attempt_at": "2026-12-02T18:51:58+00:00",
+      "last_attempt_at": "2026-12-02T19:00:57+00:00",
       "priority": false
     },
     "www.chromehearts.com:207468CRYXXX055": {
@@ -3248,7 +3330,7 @@
           "url": "https://www.chromehearts.com/boxers-leggings/leggings/165064XXXXXX140.html?dwvar_165064XXXXXX140_color=ACB&dwvar_165064XXXXXX140_size=MED&quantity=1",
           "lookup_url": "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_165064XXXXXX140_color=ACB&dwvar_165064XXXXXX140_size=MED&pid=165064XXXXXX140&quantity=1",
           "last_known_status": "available",
-          "last_seen_at": "2026-12-02T18:31:49+00:00"
+          "last_seen_at": "2026-12-02T19:01:01+00:00"
         },
         "165064ACBLRG140:en_US": {
           "pid": "165064ACBLRG140",
@@ -3268,7 +3350,7 @@
           "url": "https://www.chromehearts.com/boxers-leggings/leggings/165064XXXXXX140.html?dwvar_165064XXXXXX140_color=ACB&dwvar_165064XXXXXX140_size=LRG&quantity=1",
           "lookup_url": "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_165064XXXXXX140_color=ACB&dwvar_165064XXXXXX140_size=LRG&pid=165064XXXXXX140&quantity=1",
           "last_known_status": "available",
-          "last_seen_at": "2026-12-02T18:31:51+00:00"
+          "last_seen_at": "2026-12-02T19:01:03+00:00"
         },
         "165064ACB1XL140:en_US": {
           "pid": "165064ACB1XL140",
@@ -3288,7 +3370,7 @@
           "url": "https://www.chromehearts.com/boxers-leggings/leggings/165064XXXXXX140.html?dwvar_165064XXXXXX140_color=ACB&dwvar_165064XXXXXX140_size=1XL&quantity=1",
           "lookup_url": "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_165064XXXXXX140_color=ACB&dwvar_165064XXXXXX140_size=1XL&pid=165064XXXXXX140&quantity=1",
           "last_known_status": "available",
-          "last_seen_at": "2026-12-02T18:31:52+00:00"
+          "last_seen_at": "2026-12-02T19:01:04+00:00"
         },
         "165064PNBSML140:en_US": {
           "pid": "165064PNBSML140",
@@ -3308,7 +3390,7 @@
           "url": "https://www.chromehearts.com/boxers-leggings/leggings/165064XXXXXX140.html?dwvar_165064XXXXXX140_color=PNB&dwvar_165064XXXXXX140_size=SML&quantity=1",
           "lookup_url": "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_165064XXXXXX140_color=PNB&dwvar_165064XXXXXX140_size=SML&pid=165064XXXXXX140&quantity=1",
           "last_known_status": "available",
-          "last_seen_at": "2026-12-02T18:31:54+00:00"
+          "last_seen_at": "2026-12-02T19:01:06+00:00"
         },
         "165064PNBMED140:en_US": {
           "pid": "165064PNBMED140",
@@ -3328,7 +3410,7 @@
           "url": "https://www.chromehearts.com/boxers-leggings/leggings/165064XXXXXX140.html?dwvar_165064XXXXXX140_color=PNB&dwvar_165064XXXXXX140_size=MED&quantity=1",
           "lookup_url": "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_165064XXXXXX140_color=PNB&dwvar_165064XXXXXX140_size=MED&pid=165064XXXXXX140&quantity=1",
           "last_known_status": "available",
-          "last_seen_at": "2026-12-02T18:31:55+00:00"
+          "last_seen_at": "2026-12-02T19:01:07+00:00"
         },
         "165064PNBLRG140:en_US": {
           "pid": "165064PNBLRG140",
@@ -3348,7 +3430,7 @@
           "url": "https://www.chromehearts.com/boxers-leggings/leggings/165064XXXXXX140.html?dwvar_165064XXXXXX140_color=PNB&dwvar_165064XXXXXX140_size=LRG&quantity=1",
           "lookup_url": "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_165064XXXXXX140_color=PNB&dwvar_165064XXXXXX140_size=LRG&pid=165064XXXXXX140&quantity=1",
           "last_known_status": "available",
-          "last_seen_at": "2026-12-02T18:42:56+00:00"
+          "last_seen_at": "2026-12-02T19:01:09+00:00"
         },
         "165064PNB1XL140:en_US": {
           "pid": "165064PNB1XL140",
@@ -3368,7 +3450,7 @@
           "url": "https://www.chromehearts.com/boxers-leggings/leggings/165064XXXXXX140.html?dwvar_165064XXXXXX140_color=PNB&dwvar_165064XXXXXX140_size=1XL&quantity=1",
           "lookup_url": "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_165064XXXXXX140_color=PNB&dwvar_165064XXXXXX140_size=1XL&pid=165064XXXXXX140&quantity=1",
           "last_known_status": "available",
-          "last_seen_at": "2026-12-02T18:42:57+00:00"
+          "last_seen_at": "2026-12-02T19:01:10+00:00"
         }
       },
       "sources": {
@@ -3378,33 +3460,16 @@
       },
       "baseline_complete": true,
       "notify_initial": false,
-      "last_checked_at": "2026-12-02T18:52:11+00:00",
+      "last_checked_at": "2026-12-02T19:01:10+00:00",
       "options": {
         "notify_on_sold_out": false,
         "notify_on_restock": true
       },
-      "last_attempt_at": "2026-12-02T18:52:11+00:00",
+      "last_attempt_at": "2026-12-02T19:01:10+00:00",
       "priority": false,
       "master_pid": "165064XXXXXX140",
-      "scan_queue": [
-        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_165064XXXXXX140_color=ACB&dwvar_165064XXXXXX140_size=MED&pid=165064XXXXXX140&quantity=1",
-        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_165064XXXXXX140_color=ACB&dwvar_165064XXXXXX140_size=LRG&pid=165064XXXXXX140&quantity=1",
-        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_165064XXXXXX140_color=ACB&dwvar_165064XXXXXX140_size=1XL&pid=165064XXXXXX140&quantity=1",
-        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_165064XXXXXX140_color=PNB&dwvar_165064XXXXXX140_size=SML&pid=165064XXXXXX140&quantity=1",
-        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_165064XXXXXX140_color=PNB&dwvar_165064XXXXXX140_size=MED&pid=165064XXXXXX140&quantity=1",
-        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_165064XXXXXX140_color=PNB&dwvar_165064XXXXXX140_size=LRG&pid=165064XXXXXX140&quantity=1",
-        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_165064XXXXXX140_color=PNB&dwvar_165064XXXXXX140_size=1XL&pid=165064XXXXXX140&quantity=1"
-      ],
-      "scan_seen": [
-        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_165064XXXXXX140_color=ACB&dwvar_165064XXXXXX140_size=SML&pid=165064XXXXXX140&quantity=1",
-        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_165064XXXXXX140_color=ACB&dwvar_165064XXXXXX140_size=XSM&pid=165064XXXXXX140&quantity=1",
-        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_165064XXXXXX140_color=BLK&dwvar_165064XXXXXX140_size=1XL&pid=165064XXXXXX140&quantity=1",
-        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_165064XXXXXX140_color=BLK&dwvar_165064XXXXXX140_size=LRG&pid=165064XXXXXX140&quantity=1",
-        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_165064XXXXXX140_color=BLK&dwvar_165064XXXXXX140_size=MED&pid=165064XXXXXX140&quantity=1",
-        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_165064XXXXXX140_color=BLK&dwvar_165064XXXXXX140_size=SML&pid=165064XXXXXX140&quantity=1",
-        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_165064XXXXXX140_color=BLK&dwvar_165064XXXXXX140_size=XSM&pid=165064XXXXXX140&quantity=1",
-        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_165064XXXXXX140_color=PNB&dwvar_165064XXXXXX140_size=XSM&pid=165064XXXXXX140&quantity=1"
-      ]
+      "scan_queue": [],
+      "scan_seen": []
     },
     "www.chromehearts.com:164943XXXXXX140": {
       "pid": "164943XXXXXX140",
@@ -5549,6 +5614,42 @@
       "scan_queue": [],
       "scan_seen": [],
       "last_attempt_at": "2026-12-02T18:56:31+00:00"
+    },
+    "www.chromehearts.com:196451F3FOSZ02E": {
+      "pid": "196451F3FOSZ02E",
+      "url": "https://www.chromehearts.com/hat/trucker-hat/196451F3FOSZ02E.html",
+      "title": "Korea",
+      "variants": {
+        "196451F3FOSZ02E:page": {
+          "pid": "196451F3FOSZ02E",
+          "title": "TRUCKER HAT",
+          "color": "",
+          "size": "",
+          "options": {},
+          "status": "available",
+          "quantity": null,
+          "quantity_kind": "undisclosed",
+          "quantity_source": "",
+          "locale": "page",
+          "url": "https://www.chromehearts.com/hat/trucker-hat/196451F3FOSZ02E.html",
+          "lookup_url": "",
+          "last_known_status": "available",
+          "last_seen_at": "2026-12-02T19:00:59+00:00"
+        }
+      },
+      "sources": {
+        "ch-extra-hat": true,
+        "ch-discovery": true
+      },
+      "baseline_complete": true,
+      "notify_initial": false,
+      "last_checked_at": "2026-12-02T19:00:59+00:00",
+      "options": {
+        "notify_on_sold_out": false,
+        "notify_on_restock": true
+      },
+      "priority": false,
+      "last_attempt_at": "2026-12-02T19:00:59+00:00"
     }
   },
   "health": {
@@ -5633,13 +5734,13 @@
       "status": "ok"
     },
     "ch-extra-eyewear": {
-      "last_checked_at": "2026-12-02T19:00:04+00:00",
-      "duration_seconds": 2.89,
+      "last_checked_at": "2026-12-02T19:00:49+00:00",
+      "duration_seconds": 2.76,
       "last_success_at": "2026-11-14T19:59:55+00:00",
-      "consecutive_failures": 20327,
+      "consecutive_failures": 20328,
       "last_error": "게시된 카테고리가 홈페이지로 이동했습니다. 기존 상품을 유지합니다",
       "alerted": true,
-      "actual_interval_seconds": 45.96,
+      "actual_interval_seconds": 45.89,
       "status": "ok"
     },
     "ch-extra-hat": {
@@ -5653,13 +5754,13 @@
       "status": "ok"
     },
     "ch-extra-hoodie": {
-      "last_checked_at": "2026-12-02T19:00:07+00:00",
-      "duration_seconds": 2.9,
+      "last_checked_at": "2026-12-02T19:00:52+00:00",
+      "duration_seconds": 3.03,
       "last_success_at": "2026-11-18T16:58:12+00:00",
-      "consecutive_failures": 16031,
+      "consecutive_failures": 16032,
       "last_error": "게시된 카테고리가 홈페이지로 이동했습니다. 기존 상품을 유지합니다",
       "alerted": true,
-      "actual_interval_seconds": 45.88,
+      "actual_interval_seconds": 45.93,
       "status": "ok"
     },
     "ch-extra-rib-tank": {
@@ -5683,13 +5784,13 @@
       "status": "ok"
     },
     "ch-extra-scarf": {
-      "last_checked_at": "2026-12-02T18:59:55+00:00",
-      "duration_seconds": 2.81,
+      "last_checked_at": "2026-12-02T19:00:40+00:00",
+      "duration_seconds": 2.82,
       "last_success_at": "2026-11-08T17:57:40+00:00",
-      "consecutive_failures": 28196,
+      "consecutive_failures": 28197,
       "last_error": "게시된 카테고리가 홈페이지로 이동했습니다. 기존 상품을 유지합니다",
       "alerted": true,
-      "actual_interval_seconds": 45.9,
+      "actual_interval_seconds": 45.91,
       "status": "ok"
     },
     "ch-extra-sunglasses": {
@@ -5893,13 +5994,13 @@
       "status": "ok"
     },
     "ch-extra-slippers": {
-      "last_checked_at": "2026-12-02T18:59:58+00:00",
-      "duration_seconds": 2.95,
+      "last_checked_at": "2026-12-02T19:00:43+00:00",
+      "duration_seconds": 3.03,
       "last_success_at": "2026-11-08T17:59:13+00:00",
-      "consecutive_failures": 28190,
+      "consecutive_failures": 28191,
       "last_error": "게시된 카테고리가 홈페이지로 이동했습니다. 기존 상품을 유지합니다",
       "alerted": true,
-      "actual_interval_seconds": 45.86,
+      "actual_interval_seconds": 45.94,
       "status": "ok"
     },
     "ch-extra-home": {
@@ -6033,13 +6134,13 @@
       "status": "ok"
     },
     "variant-f83a3503e0cbd3aa": {
-      "last_checked_at": "2026-12-02T18:42:57+00:00",
-      "duration_seconds": 4.34,
-      "last_success_at": "2026-12-02T18:42:57+00:00",
+      "last_checked_at": "2026-12-02T19:01:10+00:00",
+      "duration_seconds": 11.83,
+      "last_success_at": "2026-12-02T19:01:10+00:00",
       "consecutive_failures": 0,
       "last_error": "",
       "alerted": false,
-      "actual_interval_seconds": 662.97,
+      "actual_interval_seconds": 539.84,
       "status": "ok"
     },
     "variant-50b6ff762b69ec6d": {
@@ -6063,13 +6164,13 @@
       "status": "ok"
     },
     "variant-02b61ba572436bee": {
-      "last_checked_at": "2026-12-02T18:42:53+00:00",
-      "duration_seconds": 1.58,
-      "last_success_at": "2026-12-02T18:42:53+00:00",
+      "last_checked_at": "2026-12-02T19:00:57+00:00",
+      "duration_seconds": 1.52,
+      "last_success_at": "2026-12-02T19:00:57+00:00",
       "consecutive_failures": 0,
       "last_error": "",
       "alerted": false,
-      "actual_interval_seconds": 667.62,
+      "actual_interval_seconds": 539.51,
       "status": "ok"
     },
     "variant-9580e76774c22351": {
@@ -6471,9 +6572,18 @@
       "alerted": true,
       "status": "ok",
       "actual_interval_seconds": 675.73
+    },
+    "variant-42d220a0a53f0c35": {
+      "last_checked_at": "2026-12-02T19:00:59+00:00",
+      "duration_seconds": 1.48,
+      "last_success_at": "2026-12-02T19:00:59+00:00",
+      "consecutive_failures": 0,
+      "last_error": "",
+      "alerted": false,
+      "status": "ok"
     }
   },
-  "notification_sequence": 93,
+  "notification_sequence": 96,
   "site_backoffs": {},
   "discovery_audit": {
     "ch-discovery": {
@@ -7245,7 +7355,13 @@
           "status": "configured",
           "sources": [
             "https://www.chromehearts.com/sitemap_0.xml",
-            "https://www.chromehearts.com/"
+            "https://www.chromehearts.com/",
+            "https://www.chromehearts.com/scents",
+            "https://www.chromehearts.com/baccarat",
+            "https://www.chromehearts.com/boxers-leggings",
+            "https://www.chromehearts.com/intimates",
+            "https://www.chromehearts.com/socks",
+            "https://www.chromehearts.com/hat/trucker-hat/196451F3FOSZ02E.html"
           ],
           "first_seen_at": "2026-11-07T06:03:05+00:00",
           "last_checked_at": "",
@@ -7355,6 +7471,18 @@
           "first_seen_at": "2026-11-17T19:57:45+00:00",
           "last_checked_at": "",
           "notify": true
+        },
+        "https://www.chromehearts.com/hat/trucker-hat/196451F3FOSZ02E.html": {
+          "url": "https://www.chromehearts.com/hat/trucker-hat/196451F3FOSZ02E.html",
+          "title": "Korea",
+          "kind": "product",
+          "status": "tracked",
+          "sources": [
+            "https://www.chromehearts.com/hat/trucker-hat/196451F3FOSZ02E.html"
+          ],
+          "first_seen_at": "2026-12-02T19:00:55+00:00",
+          "last_checked_at": "",
+          "notify": true
         }
       },
       "sources": {
@@ -7449,20 +7577,6 @@
         }
       },
       "history": [
-        {
-          "code": "coverage",
-          "url": "https://www.chromehearts.com/",
-          "reason": "{\"configured\": 11, \"tracked\": 53, \"needs_review\": 2, \"monitoring\": 1}; source_errors=0; 공개 링크/sitemap 범위만 확인. 미공개 URL의 누락 여부는 판단 불가.",
-          "source": "",
-          "at": "2026-11-30T10:48:31+00:00"
-        },
-        {
-          "code": "source_checked",
-          "url": "https://www.chromehearts.com/sitemap_0.xml",
-          "reason": "sitemap",
-          "source": "",
-          "at": "2026-11-30T10:49:09+00:00"
-        },
         {
           "code": "needs_review",
           "url": "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Search-Show?cgid=SWEATPANTS",
@@ -10948,9 +11062,23 @@
           "reason": "sitemap",
           "source": "",
           "at": "2026-12-02T18:48:59+00:00"
+        },
+        {
+          "code": "candidate_found",
+          "url": "https://www.chromehearts.com/hat/trucker-hat/196451F3FOSZ02E.html",
+          "reason": "product",
+          "source": "https://www.chromehearts.com/hat/trucker-hat/196451F3FOSZ02E.html",
+          "at": "2026-12-02T19:00:55+00:00"
+        },
+        {
+          "code": "product_registered",
+          "url": "https://www.chromehearts.com/hat/trucker-hat/196451F3FOSZ02E.html",
+          "reason": "상품 상세 감시 등록",
+          "source": "https://www.chromehearts.com/hat/trucker-hat/196451F3FOSZ02E.html",
+          "at": "2026-12-02T19:00:55+00:00"
         }
       ],
-      "source_first": true,
+      "source_first": false,
       "last_summary_at": "2026-12-02T18:47:32+00:00"
     }
   },
