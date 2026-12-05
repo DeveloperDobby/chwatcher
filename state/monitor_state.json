@@ -3754,12 +3754,12 @@
       },
       "baseline_complete": true,
       "notify_initial": false,
-      "last_checked_at": "2026-12-05T02:28:03+00:00",
+      "last_checked_at": "2026-12-05T02:40:04+00:00",
       "options": {
         "notify_on_sold_out": false,
         "notify_on_restock": true
       },
-      "last_attempt_at": "2026-12-05T02:28:03+00:00",
+      "last_attempt_at": "2026-12-05T02:40:04+00:00",
       "priority": false,
       "master_pid": "201585AFWXXX030",
       "scan_queue": [],
@@ -4250,7 +4250,7 @@
         "notify_on_sold_out": false,
         "notify_on_restock": true
       },
-      "last_attempt_at": "2026-12-05T02:28:36+00:00",
+      "last_attempt_at": "2026-12-05T02:40:07+00:00",
       "priority": false,
       "master_pid": "201635AFWXXX033",
       "scan_queue": [
@@ -5624,13 +5624,13 @@
       "status": "ok"
     },
     "ch-extra-silichrome": {
-      "last_checked_at": "2026-12-05T02:24:54+00:00",
+      "last_checked_at": "2026-12-05T02:39:56+00:00",
       "duration_seconds": 2.99,
-      "last_success_at": "2026-12-05T02:24:54+00:00",
+      "last_success_at": "2026-12-05T02:39:56+00:00",
       "consecutive_failures": 0,
       "last_error": "",
       "alerted": false,
-      "actual_interval_seconds": 903.81,
+      "actual_interval_seconds": 902.65,
       "status": "ok"
     },
     "ch-extra-sports-mesh": {
@@ -5644,33 +5644,33 @@
       "status": "ok"
     },
     "ch-extra-eyewear": {
-      "last_checked_at": "2026-12-05T02:38:59+00:00",
-      "duration_seconds": 2.88,
+      "last_checked_at": "2026-12-05T02:39:44+00:00",
+      "duration_seconds": 2.85,
       "last_success_at": "2026-11-14T19:59:55+00:00",
-      "consecutive_failures": 21961,
-      "last_error": "게시된 카테고리가 홈페이지로 이동했습니다. 기존 상품을 유지합니다",
-      "alerted": true,
-      "actual_interval_seconds": 45.65,
-      "status": "ok"
-    },
-    "ch-extra-hat": {
-      "last_checked_at": "2026-12-05T02:39:05+00:00",
-      "duration_seconds": 2.98,
-      "last_success_at": "2026-12-02T21:20:49+00:00",
-      "consecutive_failures": 1426,
+      "consecutive_failures": 21962,
       "last_error": "게시된 카테고리가 홈페이지로 이동했습니다. 기존 상품을 유지합니다",
       "alerted": true,
       "actual_interval_seconds": 45.64,
       "status": "ok"
     },
-    "ch-extra-hoodie": {
-      "last_checked_at": "2026-12-05T02:39:02+00:00",
-      "duration_seconds": 3.01,
-      "last_success_at": "2026-11-18T16:58:12+00:00",
-      "consecutive_failures": 17664,
+    "ch-extra-hat": {
+      "last_checked_at": "2026-12-05T02:39:50+00:00",
+      "duration_seconds": 3.0,
+      "last_success_at": "2026-12-02T21:20:49+00:00",
+      "consecutive_failures": 1427,
       "last_error": "게시된 카테고리가 홈페이지로 이동했습니다. 기존 상품을 유지합니다",
       "alerted": true,
-      "actual_interval_seconds": 45.66,
+      "actual_interval_seconds": 45.65,
+      "status": "ok"
+    },
+    "ch-extra-hoodie": {
+      "last_checked_at": "2026-12-05T02:39:47+00:00",
+      "duration_seconds": 2.99,
+      "last_success_at": "2026-11-18T16:58:12+00:00",
+      "consecutive_failures": 17665,
+      "last_error": "게시된 카테고리가 홈페이지로 이동했습니다. 기존 상품을 유지합니다",
+      "alerted": true,
+      "actual_interval_seconds": 45.64,
       "status": "ok"
     },
     "ch-extra-rib-tank": {
@@ -5694,13 +5694,13 @@
       "status": "ok"
     },
     "ch-extra-scarf": {
-      "last_checked_at": "2026-12-05T02:38:50+00:00",
-      "duration_seconds": 2.89,
+      "last_checked_at": "2026-12-05T02:39:35+00:00",
+      "duration_seconds": 2.9,
       "last_success_at": "2026-11-08T17:57:40+00:00",
-      "consecutive_failures": 29830,
+      "consecutive_failures": 29831,
       "last_error": "게시된 카테고리가 홈페이지로 이동했습니다. 기존 상품을 유지합니다",
       "alerted": true,
-      "actual_interval_seconds": 45.64,
+      "actual_interval_seconds": 45.66,
       "status": "ok"
     },
     "ch-extra-sunglasses": {
@@ -5904,13 +5904,13 @@
       "status": "ok"
     },
     "ch-extra-slippers": {
-      "last_checked_at": "2026-12-05T02:38:53+00:00",
+      "last_checked_at": "2026-12-05T02:39:38+00:00",
       "duration_seconds": 2.98,
       "last_success_at": "2026-11-08T17:59:13+00:00",
-      "consecutive_failures": 29824,
+      "consecutive_failures": 29825,
       "last_error": "게시된 카테고리가 홈페이지로 이동했습니다. 기존 상품을 유지합니다",
       "alerted": true,
-      "actual_interval_seconds": 45.63,
+      "actual_interval_seconds": 45.65,
       "status": "ok"
     },
     "ch-extra-home": {
@@ -5924,13 +5924,13 @@
       "status": "ok"
     },
     "ch-extra-gloves": {
-      "last_checked_at": "2026-12-05T02:24:51+00:00",
-      "duration_seconds": 2.99,
-      "last_success_at": "2026-12-05T02:24:51+00:00",
+      "last_checked_at": "2026-12-05T02:39:53+00:00",
+      "duration_seconds": 3.0,
+      "last_success_at": "2026-12-05T02:39:53+00:00",
       "consecutive_failures": 0,
       "last_error": "",
       "alerted": false,
-      "actual_interval_seconds": 903.81,
+      "actual_interval_seconds": 902.66,
       "status": "ok"
     },
     "ch-extra-tie": {
@@ -6284,13 +6284,13 @@
       "status": "ok"
     },
     "variant-65c0db576057c5dc": {
-      "last_checked_at": "2026-12-05T02:28:36+00:00",
-      "duration_seconds": 2.92,
+      "last_checked_at": "2026-12-05T02:40:07+00:00",
+      "duration_seconds": 2.98,
       "last_success_at": "2026-11-07T13:49:53+00:00",
-      "consecutive_failures": 2765,
+      "consecutive_failures": 2766,
       "last_error": "완전히 선택된 상품 옵션 응답을 확인하지 못했습니다",
       "alerted": true,
-      "actual_interval_seconds": 710.93,
+      "actual_interval_seconds": 691.08,
       "status": "ok"
     },
     "variant-c4d4dbc9cdf0e19d": {
@@ -10989,12 +10989,12 @@
           "at": "2026-12-05T02:33:56+00:00"
         }
       ],
-      "source_first": false,
+      "source_first": true,
       "last_summary_at": "2026-12-05T02:32:31+00:00"
     }
   },
   "optional_probes": {
-    "ch-extra-silichrome": "2026-12-05T02:24:51+00:00",
+    "ch-extra-silichrome": "2026-12-05T02:39:53+00:00",
     "ch-extra-sports-mesh": "2026-12-05T02:25:33+00:00",
     "ch-extra-eyewear": "2026-11-12T18:49:53+00:00",
     "ch-extra-hat": "2026-12-02T18:50:25+00:00",
@@ -11022,7 +11022,7 @@
     "ch-extra-shoes": "2026-12-05T02:38:23+00:00",
     "ch-extra-boots": "2026-12-05T02:39:05+00:00",
     "ch-extra-home": "2026-12-05T02:39:08+00:00",
-    "ch-extra-gloves": "2026-12-05T02:24:48+00:00",
+    "ch-extra-gloves": "2026-12-05T02:39:50+00:00",
     "ch-extra-tie": "2026-12-05T02:36:08+00:00"
   },
   "detail_next_new": false
