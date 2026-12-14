@@ -1061,12 +1061,12 @@
       },
       "baseline_complete": true,
       "notify_initial": false,
-      "last_checked_at": "2026-12-14T10:49:55+00:00",
+      "last_checked_at": "2026-12-14T10:59:45+00:00",
       "options": {
         "notify_on_sold_out": false,
         "notify_on_restock": true
       },
-      "last_attempt_at": "2026-12-14T10:49:55+00:00",
+      "last_attempt_at": "2026-12-14T10:59:45+00:00",
       "priority": false
     },
     "www.chromehearts.com:162045CRYXXX274": {
@@ -1097,12 +1097,12 @@
       },
       "baseline_complete": true,
       "notify_initial": false,
-      "last_checked_at": "2026-12-14T10:49:56+00:00",
+      "last_checked_at": "2026-12-14T10:59:46+00:00",
       "options": {
         "notify_on_sold_out": false,
         "notify_on_restock": true
       },
-      "last_attempt_at": "2026-12-14T10:49:56+00:00",
+      "last_attempt_at": "2026-12-14T10:59:46+00:00",
       "priority": false
     },
     "www.chromehearts.com:175740XXXXXX273": {
@@ -5076,7 +5076,7 @@
         "notify_on_restock": true
       },
       "priority": false,
-      "last_attempt_at": "2026-12-14T10:49:59+00:00",
+      "last_attempt_at": "2026-12-14T10:59:49+00:00",
       "master_pid": "204651B2UXXX07M",
       "scan_queue": [],
       "scan_seen": []
@@ -5181,13 +5181,13 @@
       },
       "baseline_complete": true,
       "notify_initial": false,
-      "last_checked_at": "2026-12-14T10:50:01+00:00",
+      "last_checked_at": "2026-12-14T10:59:51+00:00",
       "options": {
         "notify_on_sold_out": false,
         "notify_on_restock": true
       },
       "priority": false,
-      "last_attempt_at": "2026-12-14T10:50:01+00:00"
+      "last_attempt_at": "2026-12-14T10:59:51+00:00"
     },
     "www.chromehearts.com:151407XXXXXX169": {
       "pid": "151407XXXXXX169",
@@ -5253,13 +5253,13 @@
       },
       "baseline_complete": true,
       "notify_initial": false,
-      "last_checked_at": "2026-12-14T10:49:58+00:00",
+      "last_checked_at": "2026-12-14T10:59:48+00:00",
       "options": {
         "notify_on_sold_out": false,
         "notify_on_restock": true
       },
       "priority": false,
-      "last_attempt_at": "2026-12-14T10:49:58+00:00"
+      "last_attempt_at": "2026-12-14T10:59:48+00:00"
     },
     "www.chromehearts.com:151407XXXXXX00S": {
       "pid": "151407XXXXXX00S",
@@ -5697,33 +5697,33 @@
       "status": "ok"
     },
     "ch-extra-eyewear": {
-      "last_checked_at": "2026-12-14T10:58:45+00:00",
-      "duration_seconds": 2.82,
+      "last_checked_at": "2026-12-14T10:59:30+00:00",
+      "duration_seconds": 2.75,
       "last_success_at": "2026-11-14T19:59:55+00:00",
-      "consecutive_failures": 30079,
-      "last_error": "게시된 카테고리가 홈페이지로 이동했습니다. 기존 상품을 유지합니다",
-      "alerted": true,
-      "actual_interval_seconds": 45.12,
-      "status": "ok"
-    },
-    "ch-extra-hat": {
-      "last_checked_at": "2026-12-14T10:58:51+00:00",
-      "duration_seconds": 3.0,
-      "last_success_at": "2026-12-02T21:20:49+00:00",
-      "consecutive_failures": 9540,
-      "last_error": "게시된 카테고리가 홈페이지로 이동했습니다. 기존 상품을 유지합니다",
-      "alerted": true,
-      "actual_interval_seconds": 45.11,
-      "status": "ok"
-    },
-    "ch-extra-hoodie": {
-      "last_checked_at": "2026-12-14T10:58:48+00:00",
-      "duration_seconds": 2.97,
-      "last_success_at": "2026-11-18T16:58:12+00:00",
-      "consecutive_failures": 25780,
+      "consecutive_failures": 30080,
       "last_error": "게시된 카테고리가 홈페이지로 이동했습니다. 기존 상품을 유지합니다",
       "alerted": true,
       "actual_interval_seconds": 45.1,
+      "status": "ok"
+    },
+    "ch-extra-hat": {
+      "last_checked_at": "2026-12-14T10:59:36+00:00",
+      "duration_seconds": 2.99,
+      "last_success_at": "2026-12-02T21:20:49+00:00",
+      "consecutive_failures": 9541,
+      "last_error": "게시된 카테고리가 홈페이지로 이동했습니다. 기존 상품을 유지합니다",
+      "alerted": true,
+      "actual_interval_seconds": 45.14,
+      "status": "ok"
+    },
+    "ch-extra-hoodie": {
+      "last_checked_at": "2026-12-14T10:59:33+00:00",
+      "duration_seconds": 3.02,
+      "last_success_at": "2026-11-18T16:58:12+00:00",
+      "consecutive_failures": 25781,
+      "last_error": "게시된 카테고리가 홈페이지로 이동했습니다. 기존 상품을 유지합니다",
+      "alerted": true,
+      "actual_interval_seconds": 45.14,
       "status": "ok"
     },
     "ch-extra-rib-tank": {
@@ -5747,13 +5747,13 @@
       "status": "ok"
     },
     "ch-extra-scarf": {
-      "last_checked_at": "2026-12-14T10:58:36+00:00",
-      "duration_seconds": 2.8,
+      "last_checked_at": "2026-12-14T10:59:21+00:00",
+      "duration_seconds": 2.83,
       "last_success_at": "2026-11-08T17:57:40+00:00",
-      "consecutive_failures": 37953,
+      "consecutive_failures": 37954,
       "last_error": "게시된 카테고리가 홈페이지로 이동했습니다. 기존 상품을 유지합니다",
       "alerted": true,
-      "actual_interval_seconds": 45.11,
+      "actual_interval_seconds": 45.15,
       "status": "ok"
     },
     "ch-extra-sunglasses": {
@@ -5777,13 +5777,13 @@
       "expected_missing_status": 404
     },
     "ch-extra-bag": {
-      "last_checked_at": "2026-12-14T10:44:41+00:00",
+      "last_checked_at": "2026-12-14T10:59:42+00:00",
       "duration_seconds": 3.01,
-      "last_success_at": "2026-12-14T10:44:41+00:00",
+      "last_success_at": "2026-12-14T10:59:42+00:00",
       "consecutive_failures": 0,
       "last_error": "",
       "alerted": false,
-      "actual_interval_seconds": 900.5,
+      "actual_interval_seconds": 901.15,
       "status": "ok"
     },
     "ch-extra-bags": {
@@ -5797,13 +5797,13 @@
       "status": "ok"
     },
     "ch-extra-belt": {
-      "last_checked_at": "2026-12-14T10:44:38+00:00",
-      "duration_seconds": 2.96,
-      "last_success_at": "2026-12-14T10:44:38+00:00",
+      "last_checked_at": "2026-12-14T10:59:39+00:00",
+      "duration_seconds": 2.98,
+      "last_success_at": "2026-12-14T10:59:39+00:00",
       "consecutive_failures": 0,
       "last_error": "",
       "alerted": false,
-      "actual_interval_seconds": 900.48,
+      "actual_interval_seconds": 901.13,
       "status": "ok"
     },
     "ch-extra-earring": {
@@ -5957,13 +5957,13 @@
       "status": "ok"
     },
     "ch-extra-slippers": {
-      "last_checked_at": "2026-12-14T10:58:39+00:00",
-      "duration_seconds": 2.99,
+      "last_checked_at": "2026-12-14T10:59:24+00:00",
+      "duration_seconds": 2.98,
       "last_success_at": "2026-11-08T17:59:13+00:00",
-      "consecutive_failures": 37947,
+      "consecutive_failures": 37948,
       "last_error": "게시된 카테고리가 홈페이지로 이동했습니다. 기존 상품을 유지합니다",
       "alerted": true,
-      "actual_interval_seconds": 45.11,
+      "actual_interval_seconds": 45.14,
       "status": "ok"
     },
     "ch-extra-home": {
@@ -6397,13 +6397,13 @@
       "status": "ok"
     },
     "variant-041436f097b4bc19": {
-      "last_checked_at": "2026-12-14T10:49:59+00:00",
+      "last_checked_at": "2026-12-14T10:59:49+00:00",
       "duration_seconds": 1.34,
       "last_success_at": "2026-11-08T18:00:16+00:00",
-      "consecutive_failures": 3142,
+      "consecutive_failures": 3143,
       "last_error": "404 Client Error: Not Found for url: https://www.chromehearts.com/slippers/hotel-slippers/204651B2UXXX07M.html?dwvar_204651B2UXXX07M_size=MED",
       "alerted": true,
-      "actual_interval_seconds": 633.61,
+      "actual_interval_seconds": 590.61,
       "status": "ok"
     },
     "variant-b67c3ca4bc132fcc": {
@@ -7466,9 +7466,9 @@
         },
         "https://www.chromehearts.com/sitemap_0.xml": {
           "kind": "sitemap",
-          "last_attempt_at": "2026-12-14T10:44:41+00:00",
+          "last_attempt_at": "2026-12-14T10:59:42+00:00",
           "status": "ok",
-          "last_success_at": "2026-12-14T10:44:42+00:00",
+          "last_success_at": "2026-12-14T10:59:43+00:00",
           "error": ""
         }
       },
@@ -7541,13 +7541,6 @@
         }
       },
       "history": [
-        {
-          "code": "needs_review",
-          "url": "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Search-Show?cgid=SWEATPANTS",
-          "reason": "상품 목록 미확인/메인 리다이렉트: 자동 등록 보류, 다음 탐색에서 재확인",
-          "source": "https://www.chromehearts.com/sitemap_0.xml",
-          "at": "2026-12-12T07:29:54+00:00"
-        },
         {
           "code": "source_checked",
           "url": "https://www.chromehearts.com/robots.txt",
@@ -11040,9 +11033,16 @@
           "reason": "{\"configured\": 11, \"tracked\": 54, \"needs_review\": 2, \"monitoring\": 1}; source_errors=0; 공개 링크/sitemap 범위만 확인. 미공개 URL의 누락 여부는 판단 불가.",
           "source": "",
           "at": "2026-12-14T10:59:00+00:00"
+        },
+        {
+          "code": "source_checked",
+          "url": "https://www.chromehearts.com/sitemap_0.xml",
+          "reason": "sitemap",
+          "source": "",
+          "at": "2026-12-14T10:59:43+00:00"
         }
       ],
-      "source_first": false,
+      "source_first": true,
       "last_summary_at": "2026-12-14T10:59:00+00:00"
     }
   },
@@ -11056,9 +11056,9 @@
     "ch-extra-goggles": "2026-12-14T10:58:09+00:00",
     "ch-extra-sunglasses": "2026-12-14T10:58:51+00:00",
     "ch-extra-eyewear-accessories": "2026-12-14T10:58:54+00:00",
-    "ch-extra-bag": "2026-12-14T10:44:38+00:00",
+    "ch-extra-bag": "2026-12-14T10:59:39+00:00",
     "ch-extra-bags": "2026-12-14T10:45:20+00:00",
-    "ch-extra-belt": "2026-12-14T10:44:35+00:00",
+    "ch-extra-belt": "2026-12-14T10:59:36+00:00",
     "ch-extra-earring": "2026-12-14T10:45:23+00:00",
     "ch-extra-t-shirt": "2026-12-14T10:46:05+00:00",
     "ch-extra-t-shirts": "2026-12-14T10:46:08+00:00",
