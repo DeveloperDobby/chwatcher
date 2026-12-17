@@ -45,6 +45,10 @@ jobs:
       - name: Install dependencies
         run: python -m pip install --quiet -r requirements.txt
 
+      - name: Run offline monitor regression tests
+        if: ${{ inputs.probe_only != true }}
+        run: python -m unittest discover -s tests -v
+
       # GitHub Actions -> Run workflow -> probe_only=true 에서만 수행.
       # HTTP 403/429가 나오면 재고 없음이 아니라 GitHub 러너에서 접근 거부된 것입니다.
       - name: Diagnose chromehearts.com access from GitHub runner
@@ -63,7 +67,8 @@ jobs:
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           DISCORD_USER_ID: ${{ secrets.DISCORD_USER_ID }}
-          # 30회 기준 × 요청 시작 간격 1.5초. 느린 응답이면 순회 간격을 늘립니다.
+          # 분당 40회 기준, 기본 순회 45초. 실제 요청 수/응답 속도에 맞춰 대기합니다.
+          # 상세 조회는 상품당 최대 3회씩 분산하고, 옵션 페이지 링크를 재사용합니다.
           SITE_REQUESTS_PER_MINUTE: "40"
           CHECK_INTERVAL_SECONDS: "45"
           SITE_BLOCK_BACKOFF_SECONDS: "900"
