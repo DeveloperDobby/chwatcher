@@ -61,6 +61,17 @@ _TRAFFIC = ContextVar("storefront_traffic", default=None)
 DEFAULT_INTERVAL = 45
 DEFAULT_DURATION = 21000
 OPTIONAL_RECHECK = 900
+DETAIL_PDP_REFRESH_SECONDS = 900
+DETAIL_REQUESTS_PER_VISIT = 3
+
+
+def _site_key(host):
+    # www/비-www 리다이렉트에도 같은 대기 정책을 적용한다.
+    return (host or "unknown").lower().removeprefix("www.")
+
+
+def _site_paused(host):
+    return time.monotonic() < _SITE_BLOCKED_UNTIL.get(_site_key(host), 0)
 
 
 class SiteAccessDenied(RuntimeError):
@@ -130,11 +141,12 @@ class SiteTraffic:
 
     @property
     def cycle_interval(self):
-        return max(self.interval, math.ceil(self.round_size * self.gap))
+        # 요청하지 않은 목표 슬롯까지 추가 대기하지 않는다. 실제 요청 시작 간격은 admit에서 유지한다.
+        return max(self.interval, math.ceil(self.count * self.gap))
 
     def admit(self, url):
         host = urlsplit(url).hostname
-        if time.monotonic() < _SITE_BLOCKED_UNTIL.get(host, 0):
+        if _site_paused(host):
             raise SiteAccessDenied(url, 429)
         start = max(self.clock(), self.last_start + self.gap)
         if start >= self.deadline:
@@ -1249,7 +1261,7 @@ class DiscoveryAudit:
     def scan(self, browser, record_events, record_health) -> None:
         deadline = time.monotonic() + 25
         host = urlsplit(self.base).hostname or ""
-        if time.monotonic() < _SITE_BLOCKED_UNTIL.get(host, 0):
+        if _site_paused(host):
             self.log("paused", self.base, "403/429 도메인 대기 중: 추가 탐색을 건너뜁니다")
             return
         sources = sorted(list(self.data["sources"].items()), key=lambda pair: pair[1]["last_attempt_at"])
@@ -1655,8 +1667,8 @@ def _error_text(exc: Exception) -> str:
     return re.sub(r"(/api(?:/v\d+)?/webhooks/\d+/)[A-Za-z0-9_-]+", r"\1<redacted>", msg)[:180]
 
 
-# 사이즈 감시는 기존 config에도 기본 활성화된다. 실행 주기/Actions 설정은 바꾸지 않는다.
-# 목록·탐색 후 남은 요청 예산으로 상세 상품을 순환 확인한다.
+# 사이즈 감시는 기존 config에도 기본 활성화된다.
+# 게시된 목록 다음, 배경 탐색 전에 상세 상품을 소량씩 순환 확인한다.
 # 선택 설정(각 monitor): track_variants=false, notify_on_first_variant_check=true,
 # inventory_quantity_path="inventory.ats", inventory_quantity_verified=true,
 # inventory_quantity_cap=100. 수량 필드의 의미/상한이 검증된 경우에만 설정한다.
@@ -1785,7 +1797,7 @@ class _BudgetExhausted(Exception):
 
 def _detail_get(session, url: str, budget: list[int], *, referer: str = ""):
     host = urlsplit(url).hostname or ""
-    if time.monotonic() < _SITE_BLOCKED_UNTIL.get(host, 0):
+    if _site_paused(host):
         raise _BudgetExhausted("사이트 접근 차단 후 대기 중")
     if budget[0] <= 0:
         raise _BudgetExhausted("이번 순회의 상세 조회 요청 한도")
@@ -1795,6 +1807,10 @@ def _detail_get(session, url: str, budget: list[int], *, referer: str = ""):
         headers.update({"Referer": referer, "Accept": "application/json"})
     response = _site_get(session.get, url, headers=headers, budget=budget)
     response.raise_for_status()
+    if "html" in response.headers.get("Content-Type", "").lower() or response.text.lstrip().startswith("<"):
+        plain = BeautifulSoup(response.text, "html.parser").get_text(" ", strip=True).lower()
+        if any(phrase in plain[:3000] for phrase in CAPTCHA_PHRASES):
+            raise SiteAccessDenied(url, response.status_code)
     if (urlsplit(response.url).hostname or "") != host:
         raise ValueError("상품 조회가 다른 도메인으로 이동했습니다")
     return response
@@ -1876,28 +1892,39 @@ def _merge_variant(target: dict, row: dict) -> list[dict]:
 def check_product_variants(session, target: dict, budget: list[int]) -> tuple[dict, list[dict]]:
     """실제 페이지/응답의 GET 링크만 읽는다. 장바구니/주문/추정 수량 요청은 하지 않는다."""
     target = copy.deepcopy(target)
-    response = _detail_get(session, target["url"], budget)
-    pid, _ = product_pid(target["url"], response.url)
-    if not pid or pid not in {target["pid"], target.get("master_pid")}:
-        raise ValueError("상품 페이지가 메인/다른 상품으로 이동했습니다")
-    html = response.text
-    soup = BeautifulSoup(html, "html.parser")
-    if not soup.find("h1") or any(p in _visible_text(soup).lower()[:3000] for p in CAPTCHA_PHRASES):
-        raise ValueError("상품 페이지가 아니거나 접근 확인이 필요합니다")
-    seeds = _variation_seeds(html, target["url"], {target["pid"], target.get("master_pid", "")})
-    if not seeds and not target.get("scan_queue") and not any(
-            v.get("lookup_url") for v in target.get("variants", {}).values()):
-        result = detect_availability(html, {"url": target["url"], "expected_pid": target["pid"]})
-        # 옵션을 선택하지 않은 PDP의 CTA를 사이즈별 재고로 확대 해석하지 않는다.
-        if soup.select("[data-attr], [class*=size-selector], [class*=swatch]"):
-            raise ValueError("옵션이 있지만 공개 옵션 조회 URL을 찾지 못했습니다")
-        row = {"pid": target["pid"], "title": result["title"], "color": "", "size": "",
-               "options": {}, "status": result["status"], "quantity": None,
-               "quantity_kind": "undisclosed", "quantity_source": "", "locale": "page",
-               "url": target["url"], "lookup_url": ""}
-        events = _merge_variant(target, row)
-        target.update(baseline_complete=True, notify_initial=False, priority=False, last_checked_at=_when())
-        return target, events
+    cached = [v.get("lookup_url", "") for v in target.get("variants", {}).values()]
+    cached = [url for url in cached if _variation_url(target["url"], url)]
+    continuing = bool(target.get("scan_queue"))
+    seeds = target.get("pdp_variation_seeds", [])
+    refresh = (not target.get("last_pdp_checked_at") or
+               (not continuing and _age_seconds(target["last_pdp_checked_at"]) >= DETAIL_PDP_REFRESH_SECONDS) or
+               not (continuing or cached or seeds))
+    if refresh:
+        response = _detail_get(session, target["url"], budget)
+        pid, _ = product_pid(target["url"], response.url)
+        if not pid or pid not in {target["pid"], target.get("master_pid")}:
+            raise ValueError("상품 페이지가 메인/다른 상품으로 이동했습니다")
+        html = response.text
+        soup = BeautifulSoup(html, "html.parser")
+        if any(p in _visible_text(soup).lower()[:3000] for p in CAPTCHA_PHRASES):
+            raise SiteAccessDenied(target["url"], response.status_code)
+        if not soup.find("h1"):
+            raise ValueError("상품 페이지가 아닙니다")
+        seeds = _variation_seeds(html, target["url"], {target["pid"], target.get("master_pid", "")})
+        target.update(last_pdp_checked_at=_when(), pdp_variation_seeds=seeds)
+        if not seeds and not continuing and not cached:
+            result = detect_availability(html, {"url": target["url"], "expected_pid": target["pid"]})
+            # 옵션을 선택하지 않은 PDP의 CTA를 사이즈별 재고로 확대 해석하지 않는다.
+            if soup.select("[data-attr], [class*=size-selector], [class*=swatch]"):
+                raise ValueError("옵션이 있지만 공개 옵션 조회 URL을 찾지 못했습니다")
+            row = {"pid": target["pid"], "title": result["title"], "color": "", "size": "",
+                   "options": {}, "status": result["status"], "quantity": None,
+                   "quantity_kind": "undisclosed", "quantity_source": "", "locale": "page",
+                   "url": target["url"], "lookup_url": ""}
+            events = _merge_variant(target, row)
+            target.update(baseline_complete=True, notify_initial=False, priority=False,
+                          last_checked_at=_when(), last_full_scan_at=_when())
+            return target, events
     seen = set(target.get("scan_seen", []))
     queue = deque()
     queued = set()
@@ -1918,8 +1945,10 @@ def check_product_variants(session, target: dict, budget: list[int]) -> tuple[di
         raise ValueError("검증 가능한 상품 옵션 조회 URL이 없습니다")
     events = []
     requests_used = 0
-    observed = 0
-    while queue and budget[0] > 0 and requests_used < 12:
+    # 이전 조각에서 성공한 옵션을 마지막 조각에서도 인정한다.
+    observed = int(target.get("scan_observed", bool(seen and target.get("variants")))) if continuing else 0
+    before_observed = observed
+    while queue and budget[0] > 0 and requests_used < DETAIL_REQUESTS_PER_VISIT:
         url = queue[0]
         try:
             response = _detail_get(session, url, budget, referer=target["url"])
@@ -1941,10 +1970,13 @@ def check_product_variants(session, target: dict, budget: list[int]) -> tuple[di
         raise ValueError("완전히 선택된 상품 옵션 응답을 확인하지 못했습니다")
     target["scan_queue"] = list(queue)
     target["scan_seen"] = sorted(seen) if queue else []
+    target["scan_observed"] = observed if queue else 0
     if not queue:
+        target["last_full_scan_at"] = _when()
         target["baseline_complete"] = True
         target["notify_initial"] = False
-    target["last_checked_at"] = _when()
+    if observed > before_observed:
+        target["last_checked_at"] = _when()
     target["priority"] = False
     return target, events
 
@@ -1979,11 +2011,17 @@ def _run_checks(config_path, state_path, *, dry_run, checkpoint, traffic):
         traffic.recovery = {}
         state.pop("site_recovery", None)
     backoffs = state.setdefault("site_backoffs", {})
-    for host, until in list(backoffs.items()):
-        if until <= time.time():
-            del backoffs[host]
-        elif host not in _SITE_BLOCKED_UNTIL:
-            _SITE_BLOCKED_UNTIL[host] = time.monotonic() + until - time.time()
+    normalized_backoffs = {}
+    wall_now = time.time()
+    for host, until in backoffs.items():
+        if until > wall_now:
+            key = _site_key(host)
+            normalized_backoffs[key] = max(normalized_backoffs.get(key, 0), until)
+    backoffs.clear()
+    backoffs.update(normalized_backoffs)
+    for host, until in backoffs.items():
+        _SITE_BLOCKED_UNTIL[host] = max(_SITE_BLOCKED_UNTIL.get(host, 0),
+                                        time.monotonic() + until - wall_now)
     discovery_audits = [DiscoveryAudit(state, m, active) for m in list(active) if m.get("mode") == "discovery"]
     for audit in discovery_audits:
         audit.restore()
@@ -2003,7 +2041,7 @@ def _run_checks(config_path, state_path, *, dry_run, checkpoint, traffic):
         errors += 1
         msg = _error_text(exc)
         if isinstance(exc, SiteAccessDenied):
-            host, backoff = exc.host, exc.delay
+            host, backoff = _site_key(exc.host), exc.delay
             _SITE_BLOCKED_UNTIL[host] = max(_SITE_BLOCKED_UNTIL.get(host, 0), time.monotonic() + backoff)
             backoffs[host] = max(backoffs.get(host, 0), time.time() + backoff)
             traffic.recovery = {"factor": min(8, 2 * traffic.recovery.get("factor", 1)),
@@ -2026,7 +2064,9 @@ def _run_checks(config_path, state_path, *, dry_run, checkpoint, traffic):
             errors += 1
             print(f"[NOTIFY] 이전 알림 재전송 실패: {_error_text(exc)}", file=sys.stderr)
 
-    def check_all(browser=None):
+    attempted_monitors = set()
+
+    def check_all(browser=None, *, background=False):
         trials = state.setdefault("optional_probes", {})
         visible = {v["url"] for audit in discovery_audits
                    for v in state["monitors"].get(audit.monitor["id"], {}).get("snapshot", {}).values()}
@@ -2035,13 +2075,16 @@ def _run_checks(config_path, state_path, *, dry_run, checkpoint, traffic):
                          bool(m.get("optional_catalog")), trials.get(m["id"], "")))
         speculative = 0
         for m in ordered:
-            host = urlsplit(m["url"]).hostname or ""
-            if time.monotonic() < _SITE_BLOCKED_UNTIL.get(host, 0):
-                counts["paused"] += 1
-                continue
             previous = state["monitors"].get(m["id"])
             prior_trial = trials.get(m["id"])
-            if m.get("optional_catalog") and not (previous or {}).get("seen") and m["url"] not in visible:
+            speculative_candidate = bool(m.get("optional_catalog") and not (previous or {}).get("seen") and m["url"] not in visible)
+            if speculative_candidate != background or m["id"] in attempted_monitors:
+                continue
+            host = urlsplit(m["url"]).hostname or ""
+            if _site_paused(host):
+                counts["paused"] += 1
+                continue
+            if speculative_candidate:
                 health = state.get("health", {}).get(m["id"], {})
                 unlisted = (health.get("status") == "inactive" or (previous or {}).get("last_count") == 0)
                 if speculative >= 2 or (unlisted and not health.get("consecutive_failures")
@@ -2050,6 +2093,7 @@ def _run_checks(config_path, state_path, *, dry_run, checkpoint, traffic):
                     continue
                 speculative += 1
                 trials[m["id"]] = _when()
+            attempted_monitors.add(m["id"])
             started = time.monotonic()
             try:
                 html = fetch_html(m, browser)
@@ -2097,6 +2141,7 @@ def _run_checks(config_path, state_path, *, dry_run, checkpoint, traffic):
             except Exception as exc:
                 failed(m, m["id"], exc, started)
 
+    def check_discovery(browser=None):
         for audit in discovery_audits:
             try:
                 audit.scan(browser, record_events, lambda m, duration: record_events(
@@ -2107,6 +2152,74 @@ def _run_checks(config_path, state_path, *, dry_run, checkpoint, traffic):
             except Exception as exc:
                 failed(audit.monitor, audit.monitor["id"] + "-extra-discovery", exc, time.monotonic())
             persist()
+
+    def check_details(background_reserve):
+        # 신상품과 기존 상품 중 가장 오래 기다린 항목을 교대로 처리한다.
+        # 모든 옵션을 한 순회에서 읽지 못하면 scan_queue를 보존하여 이어서 진행한다.
+        enabled_sources = {m["id"] for m in active if m.get("track_variants", True)}
+        targets = state.get("tracked_products", {})
+        candidates = [(key, target) for key, target in targets.items()
+                      if any(present and source in enabled_sources
+                             for source, present in target.get("sources", {}).items())]
+        candidates.sort(key=lambda pair: (pair[1].get("last_attempt_at", ""), pair[0]))
+        new_products = deque(pair for pair in candidates if pair[1].get("priority"))
+        regular = deque(pair for pair in candidates if not pair[1].get("priority"))
+        # 목록/탐색이 소비한 실제 요청을 빼고, 목록이 급증해도 상세 조회에 최소 4회를 배정한다.
+        # 배경 탐색도 굶지 않도록 최대 4개 목표 슬롯을 남긴다. 목표 예산은 soft limit이며
+        # 목록/브라우저의 실제 요청 수가 많아도 admit의 사이트 간격은 항상 유지한다.
+        budget = [min(48, max(4, traffic.round_size - traffic.count - background_reserve))]
+        detail_budget = budget[0]
+        with requests.Session() as session:
+            while (new_products or regular) and budget[0] >= 1 and traffic.clock() < traffic.deadline:
+                both = bool(new_products and regular)
+                prefer_new = state.get("detail_next_new", True) if both else bool(new_products)
+                key, target = (new_products if prefer_new else regular).popleft()
+                host = urlsplit(target["url"]).hostname or ""
+                if _site_paused(host):
+                    counts["paused"] += 1
+                    continue
+                m = {"id": "variant-" + hashlib.sha256(key.encode()).hexdigest()[:16],
+                     "name": "Chrome Hearts 사이즈 " + target["title"], "url": target["url"]}
+                started = time.monotonic()
+                try:
+                    visit = [min(budget[0], DETAIL_REQUESTS_PER_VISIT)]
+                    allotted = visit[0]
+                    try:
+                        current, events = check_product_variants(session, target, visit)
+                    finally:
+                        budget[0] -= allotted - visit[0]
+                    current["last_attempt_at"] = _when()
+                    record_events(m, events)
+                    targets[key] = current
+                    if both:
+                        state["detail_next_new"] = not prefer_new
+                    record_events(m, _record_health(state, m["id"], m["name"], m["url"],
+                                                   duration=time.monotonic() - started))
+                    persist()
+                    counts["details"] += 1
+                    print(f"[VARIANT] {target['pid']}: 저장된 옵션 {len(current['variants'])}개, "
+                          f"다음 순회로 넘긴 URL {len(current.get('scan_queue', []))}개 / 새 알림 {len(events)}건")
+                except ScanDeadline:
+                    counts["deferred"] += 1
+                    persist()
+                    break
+                except _BudgetExhausted:
+                    # 리다이렉트가 방문 예산을 소진해도 다음 상품의 차례를 막지 않는다.
+                    target["last_attempt_at"] = _when()
+                    if both:
+                        state["detail_next_new"] = not prefer_new
+                    counts["deferred"] += 1
+                    persist()
+                    continue
+                except Exception as exc:
+                    target.update(last_attempt_at=_when(), priority=False)
+                    # 실패한 캐시 URL은 다음 방문에서 PDP를 다시 검증한다.
+                    target.pop("last_pdp_checked_at", None)
+                    if both:
+                        state["detail_next_new"] = not prefer_new
+                    failed(m, m["id"], exc, started)
+        print(f"[BUDGET] 상세 목표 {detail_budget}회 / 사용 {detail_budget-budget[0]}회 / "
+              f"대상 {len(candidates)}개 / 배경 예약 {background_reserve}회", flush=True)
 
     with ExitStack() as stack:
         browser = None
@@ -2121,54 +2234,28 @@ def _run_checks(config_path, state_path, *, dry_run, checkpoint, traffic):
             stack.callback(browser.close)
             return browser
 
-        check_all(get_browser if any(m.get("render") in ("browser", "auto") for m in active) else None)
+        provider = get_browser if any(m.get("render") in ("browser", "auto") for m in active) else None
+        check_all(provider)
+        core_requests = traffic.count
+        # 자동 발견 상품 등록은 배경 목록 확인 뒤 수행하여 신규 알림 중복을 방지한다.
+        visible = {v["url"] for audit in discovery_audits
+                   for v in state["monitors"].get(audit.monitor["id"], {}).get("snapshot", {}).values()}
+        trials = state.get("optional_probes", {})
+        optional_due = any(m.get("optional_catalog") and m["url"] not in visible
+                           and not state["monitors"].get(m["id"], {}).get("seen")
+                           and _age_seconds(trials.get(m["id"])) >= OPTIONAL_RECHECK for m in active)
+        discovery_due = any(
+            any(_age_seconds(x.get("last_attempt_at")) >= audit.interval for x in audit.data["sources"].values())
+            or any(c["kind"] == "category" and c["status"] not in ("monitoring", "configured")
+                   and _age_seconds(c.get("last_checked_at")) >= audit.interval for c in audit.data["candidates"].values())
+            for audit in discovery_audits)
+        check_details(2 * int(optional_due) + 2 * int(discovery_due))
+        detail_requests = traffic.count - core_requests
+        check_all(provider, background=True)
+        check_discovery(provider)
+        print(f"[PHASE] 목록 {core_requests}회 / 상세 {detail_requests}회 / "
+              f"배경 {traffic.count-core_requests-detail_requests}회", flush=True)
 
-    # 신상품과 기존 상품 중 가장 오래 기다린 항목을 교대로 처리한다.
-    # 모든 옵션을 한 순회에서 읽지 못하면 scan_queue를 보존하여 이어서 진행한다.
-    enabled_sources = {m["id"] for m in active if m.get("track_variants", True)}
-    targets = state.get("tracked_products", {})
-    candidates = [(key, target) for key, target in targets.items()
-                  if any(present and source in enabled_sources
-                         for source, present in target.get("sources", {}).items())]
-    candidates.sort(key=lambda pair: (pair[1].get("last_attempt_at", ""), pair[0]))
-    new_products = deque(pair for pair in candidates if pair[1].get("priority"))
-    regular = deque(pair for pair in candidates if not pair[1].get("priority"))
-    # 목록/탐색이 소비한 실제 요청을 빼고, 목록이 급증해도 상세 조회에 최소 4회를 배정한다.
-    budget = [min(48, max(4, traffic.round_size - traffic.count))]
-    with requests.Session() as session:
-        while (new_products or regular) and budget[0] >= 2 and traffic.clock() < traffic.deadline:
-            both = bool(new_products and regular)
-            prefer_new = state.get("detail_next_new", True) if both else bool(new_products)
-            key, target = (new_products if prefer_new else regular).popleft()
-            host = urlsplit(target["url"]).hostname or ""
-            if time.monotonic() < _SITE_BLOCKED_UNTIL.get(host, 0):
-                counts["paused"] += 1
-                continue
-            m = {"id": "variant-" + hashlib.sha256(key.encode()).hexdigest()[:16],
-                 "name": "Chrome Hearts 사이즈 " + target["title"], "url": target["url"]}
-            started = time.monotonic()
-            try:
-                current, events = check_product_variants(session, target, budget)
-                current["last_attempt_at"] = _when()
-                record_events(m, events)
-                targets[key] = current
-                if both:
-                    state["detail_next_new"] = not prefer_new
-                record_events(m, _record_health(state, m["id"], m["name"], m["url"],
-                                               duration=time.monotonic() - started))
-                persist()
-                counts["details"] += 1
-                print(f"[VARIANT] {target['pid']}: 저장된 옵션 {len(current['variants'])}개, "
-                      f"다음 순회로 넘긴 URL {len(current.get('scan_queue', []))}개 / 새 알림 {len(events)}건")
-            except (ScanDeadline, _BudgetExhausted):
-                counts["deferred"] += 1
-                persist()
-                break
-            except Exception as exc:
-                target.update(last_attempt_at=_when(), priority=False)
-                if both:
-                    state["detail_next_new"] = not prefer_new
-                failed(m, m["id"], exc, started)
     if not dry_run:
         try:
             _flush_notifications(state, state_path, checkpoint=checkpoint)
@@ -2310,13 +2397,16 @@ def run_loop(
                 failures += 1
                 print(f"[LOOP] #{iteration} 감시 오류: {type(exc).__name__}: {_error_text(exc)}",
                       file=sys.stderr, flush=True)
+            before_sync = clock()
             sync_state()
+            sync_duration = clock() - before_sync
             remaining = deadline - clock()
             if remaining <= 0:
                 break
             interval = traffic.cycle_interval
             print(f"[PACE] 사이트 요청 {traffic.count}회, 요청 시작 간격 {traffic.gap:.2f}초, "
-                  f"순회 목표 {interval}초, 이번 순회 {clock()-tick_start:.1f}초", flush=True)
+                  f"순회 목표 {interval}초, 이번 순회 {clock()-tick_start:.1f}초, "
+                  f"마지막 Git 동기화 {sync_duration:.1f}초", flush=True)
             next_tick = tick_start + interval
             pause = min(remaining, max(0.0, next_tick - clock()))
             if pause > 0:
@@ -2371,7 +2461,8 @@ def _probe_targets(config_path, backoffs):
     for m in targets:
         try:
             url = safe_url(str(m["url"]))
-            if backoffs.get(urlsplit(url).hostname, 0) > time.time():
+            if max((until for host, until in backoffs.items()
+                    if _site_key(host) == _site_key(urlsplit(url).hostname)), default=0) > time.time():
                 print(f"[PROBE] {m['id']}: 저장된 사이트 대기 시각까지 조회 보류")
                 break
             response = _site_get(requests.get, url, timeout=20,
