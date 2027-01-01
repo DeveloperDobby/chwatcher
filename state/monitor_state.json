@@ -3799,22 +3799,27 @@
       },
       "baseline_complete": true,
       "notify_initial": false,
-      "last_checked_at": "2027-01-01T14:48:37+00:00",
+      "last_checked_at": "2027-01-01T14:56:36+00:00",
       "options": {
         "notify_on_sold_out": false,
         "notify_on_restock": true
       },
-      "last_attempt_at": "2027-01-01T14:48:37+00:00",
+      "last_attempt_at": "2027-01-01T14:56:36+00:00",
       "priority": false,
       "master_pid": "092826AI6XXXXXX",
-      "scan_queue": [],
-      "scan_seen": [],
-      "last_pdp_checked_at": "2027-01-01T14:38:49+00:00",
+      "scan_queue": [
+        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_092826AI6XXXXXX_size=SZ4&pid=092826AI6XXXXXX&quantity=1",
+        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_092826AI6XXXXXX_size=SZ2&pid=092826AI6XXXXXX&quantity=1"
+      ],
+      "scan_seen": [
+        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_092826AI6XXXXXX_size=SZ3&pid=092826AI6XXXXXX&quantity=1"
+      ],
+      "last_pdp_checked_at": "2027-01-01T14:56:35+00:00",
       "pdp_variation_seeds": [
         "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_092826AI6XXXXXX_size=SZ3&pid=092826AI6XXXXXX&quantity=1",
         "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_092826AI6XXXXXX_size=SZ4&pid=092826AI6XXXXXX&quantity=1"
       ],
-      "scan_observed": 0,
+      "scan_observed": 1,
       "last_full_scan_at": "2027-01-01T14:48:37+00:00"
     },
     "www.chromehearts.com:201585AFWXXX030": {
@@ -4641,7 +4646,7 @@
           "url": "https://www.chromehearts.com/socks/ch-logo-socks/176354XXXXXX349.html?dwvar_176354XXXXXX349_color=MB9&dwvar_176354XXXXXX349_size=MED&quantity=1",
           "lookup_url": "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_176354XXXXXX349_color=MB9&dwvar_176354XXXXXX349_size=MED&pid=176354XXXXXX349&quantity=1",
           "last_known_status": "available",
-          "last_seen_at": "2027-01-01T14:22:06+00:00"
+          "last_seen_at": "2027-01-01T14:56:31+00:00"
         },
         "176354MB9LRG467:en_US": {
           "pid": "176354MB9LRG467",
@@ -4661,7 +4666,7 @@
           "url": "https://www.chromehearts.com/socks/ch-logo-socks/176354XXXXXX349.html?dwvar_176354XXXXXX349_color=MB9&dwvar_176354XXXXXX349_size=LRG&quantity=1",
           "lookup_url": "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_176354XXXXXX349_color=MB9&dwvar_176354XXXXXX349_size=LRG&pid=176354XXXXXX349&quantity=1",
           "last_known_status": "sold_out",
-          "last_seen_at": "2027-01-01T14:22:08+00:00"
+          "last_seen_at": "2027-01-01T14:56:33+00:00"
         }
       },
       "sources": {
@@ -4670,27 +4675,16 @@
       },
       "baseline_complete": true,
       "notify_initial": false,
-      "last_checked_at": "2027-01-01T14:47:54+00:00",
+      "last_checked_at": "2027-01-01T14:56:33+00:00",
       "options": {
         "notify_on_sold_out": false,
         "notify_on_restock": true
       },
-      "last_attempt_at": "2027-01-01T14:47:54+00:00",
+      "last_attempt_at": "2027-01-01T14:56:33+00:00",
       "priority": false,
       "master_pid": "176354XXXXXX349",
-      "scan_queue": [
-        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_176354XXXXXX349_color=MB9&dwvar_176354XXXXXX349_size=MED&pid=176354XXXXXX349&quantity=1",
-        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_176354XXXXXX349_color=MB9&dwvar_176354XXXXXX349_size=LRG&pid=176354XXXXXX349&quantity=1"
-      ],
-      "scan_seen": [
-        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_176354XXXXXX349_color=BLK&dwvar_176354XXXXXX349_size=LRG&pid=176354XXXXXX349&quantity=1",
-        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_176354XXXXXX349_color=BLK&dwvar_176354XXXXXX349_size=MED&pid=176354XXXXXX349&quantity=1",
-        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_176354XXXXXX349_color=BLK&dwvar_176354XXXXXX349_size=SML&pid=176354XXXXXX349&quantity=1",
-        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_176354XXXXXX349_color=MB9&dwvar_176354XXXXXX349_size=SML&pid=176354XXXXXX349&quantity=1",
-        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_176354XXXXXX349_color=WHT&dwvar_176354XXXXXX349_size=LRG&pid=176354XXXXXX349&quantity=1",
-        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_176354XXXXXX349_color=WHT&dwvar_176354XXXXXX349_size=MED&pid=176354XXXXXX349&quantity=1",
-        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_176354XXXXXX349_color=WHT&dwvar_176354XXXXXX349_size=SML&pid=176354XXXXXX349&quantity=1"
-      ],
+      "scan_queue": [],
+      "scan_seen": [],
       "last_pdp_checked_at": "2027-01-01T14:31:03+00:00",
       "pdp_variation_seeds": [
         "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_176354XXXXXX349_color=WHT&dwvar_176354XXXXXX349_size=SML&pid=176354XXXXXX349&quantity=1",
@@ -4698,8 +4692,8 @@
         "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_176354XXXXXX349_color=BLK&dwvar_176354XXXXXX349_size=MED&pid=176354XXXXXX349&quantity=1",
         "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_176354XXXXXX349_color=BLK&dwvar_176354XXXXXX349_size=LRG&pid=176354XXXXXX349&quantity=1"
       ],
-      "scan_observed": 7,
-      "last_full_scan_at": "2027-01-01T14:22:08+00:00"
+      "scan_observed": 0,
+      "last_full_scan_at": "2027-01-01T14:56:33+00:00"
     },
     "www.chromehearts.com:176354MB3XXX465": {
       "pid": "176354MB3XXX465",
@@ -4723,7 +4717,7 @@
           "url": "https://www.chromehearts.com/socks/stencil-socks/176354MB3XXX465.html?dwvar_176354MB3XXX465_size=MED&quantity=1",
           "lookup_url": "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_176354MB3XXX465_size=MED&pid=176354MB3XXX465&quantity=1",
           "last_known_status": "available",
-          "last_seen_at": "2027-01-01T14:38:42+00:00"
+          "last_seen_at": "2027-01-01T14:56:28+00:00"
         },
         "176354MB3LRG465:en_US": {
           "pid": "176354MB3LRG465",
@@ -4742,7 +4736,7 @@
           "url": "https://www.chromehearts.com/socks/stencil-socks/176354MB3XXX465.html?dwvar_176354MB3XXX465_size=LRG&quantity=1",
           "lookup_url": "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_176354MB3XXX465_size=LRG&pid=176354MB3XXX465&quantity=1",
           "last_known_status": "available",
-          "last_seen_at": "2027-01-01T14:38:43+00:00"
+          "last_seen_at": "2027-01-01T14:56:30+00:00"
         },
         "176354MB3SML465:en_US": {
           "pid": "176354MB3SML465",
@@ -4770,22 +4764,27 @@
       },
       "baseline_complete": true,
       "notify_initial": false,
-      "last_checked_at": "2027-01-01T14:47:51+00:00",
+      "last_checked_at": "2027-01-01T14:56:30+00:00",
       "options": {
         "notify_on_sold_out": false,
         "notify_on_restock": true
       },
-      "last_attempt_at": "2027-01-01T14:47:51+00:00",
+      "last_attempt_at": "2027-01-01T14:56:30+00:00",
       "priority": false,
       "master_pid": "176354MB3XXX465",
-      "scan_queue": [],
-      "scan_seen": [],
-      "last_pdp_checked_at": "2027-01-01T14:38:40+00:00",
+      "scan_queue": [
+        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_176354MB3XXX465_size=SML&pid=176354MB3XXX465&quantity=1"
+      ],
+      "scan_seen": [
+        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_176354MB3XXX465_size=LRG&pid=176354MB3XXX465&quantity=1",
+        "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_176354MB3XXX465_size=MED&pid=176354MB3XXX465&quantity=1"
+      ],
+      "last_pdp_checked_at": "2027-01-01T14:56:27+00:00",
       "pdp_variation_seeds": [
         "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_176354MB3XXX465_size=MED&pid=176354MB3XXX465&quantity=1",
         "https://www.chromehearts.com/on/demandware.store/Sites-ChromeHearts-Site/en_US/Product-Variation?dwvar_176354MB3XXX465_size=LRG&pid=176354MB3XXX465&quantity=1"
       ],
-      "scan_observed": 0,
+      "scan_observed": 2,
       "last_full_scan_at": "2027-01-01T14:47:51+00:00"
     },
     "www.chromehearts.com:176354XXXXXXXXX": {
@@ -5950,13 +5949,13 @@
       "status": "ok"
     },
     "ch-extra-silichrome": {
-      "last_checked_at": "2027-01-01T14:55:37+00:00",
+      "last_checked_at": "2027-01-01T14:56:25+00:00",
       "duration_seconds": 2.99,
       "last_success_at": "2026-12-15T09:35:23+00:00",
-      "consecutive_failures": 21770,
+      "consecutive_failures": 21771,
       "last_error": "게시된 카테고리가 홈페이지로 이동했습니다. 기존 상품을 유지합니다",
       "alerted": true,
-      "actual_interval_seconds": 50.83,
+      "actual_interval_seconds": 49.0,
       "status": "ok"
     },
     "ch-extra-sports-mesh": {
@@ -5970,33 +5969,33 @@
       "status": "ok"
     },
     "ch-extra-eyewear": {
-      "last_checked_at": "2027-01-01T14:55:28+00:00",
-      "duration_seconds": 2.86,
+      "last_checked_at": "2027-01-01T14:56:17+00:00",
+      "duration_seconds": 2.79,
       "last_success_at": "2026-11-14T19:59:55+00:00",
-      "consecutive_failures": 52443,
+      "consecutive_failures": 52444,
       "last_error": "게시된 카테고리가 홈페이지로 이동했습니다. 기존 상품을 유지합니다",
       "alerted": true,
-      "actual_interval_seconds": 50.85,
+      "actual_interval_seconds": 49.0,
       "status": "ok"
     },
     "ch-extra-hat": {
-      "last_checked_at": "2027-01-01T14:55:34+00:00",
-      "duration_seconds": 2.98,
+      "last_checked_at": "2027-01-01T14:56:23+00:00",
+      "duration_seconds": 2.99,
       "last_success_at": "2026-12-02T21:20:49+00:00",
-      "consecutive_failures": 31897,
+      "consecutive_failures": 31898,
       "last_error": "게시된 카테고리가 홈페이지로 이동했습니다. 기존 상품을 유지합니다",
       "alerted": true,
-      "actual_interval_seconds": 50.84,
+      "actual_interval_seconds": 49.0,
       "status": "ok"
     },
     "ch-extra-hoodie": {
-      "last_checked_at": "2027-01-01T14:55:31+00:00",
+      "last_checked_at": "2027-01-01T14:56:20+00:00",
       "duration_seconds": 2.99,
       "last_success_at": "2026-11-18T16:58:12+00:00",
-      "consecutive_failures": 48142,
+      "consecutive_failures": 48143,
       "last_error": "게시된 카테고리가 홈페이지로 이동했습니다. 기존 상품을 유지합니다",
       "alerted": true,
-      "actual_interval_seconds": 50.84,
+      "actual_interval_seconds": 49.0,
       "status": "ok"
     },
     "ch-extra-rib-tank": {
@@ -6020,13 +6019,13 @@
       "status": "ok"
     },
     "ch-extra-scarf": {
-      "last_checked_at": "2027-01-01T14:55:19+00:00",
-      "duration_seconds": 2.87,
+      "last_checked_at": "2027-01-01T14:56:07+00:00",
+      "duration_seconds": 2.84,
       "last_success_at": "2026-11-08T17:57:40+00:00",
-      "consecutive_failures": 60323,
+      "consecutive_failures": 60324,
       "last_error": "게시된 카테고리가 홈페이지로 이동했습니다. 기존 상품을 유지합니다",
       "alerted": true,
-      "actual_interval_seconds": 50.84,
+      "actual_interval_seconds": 49.0,
       "status": "ok"
     },
     "ch-extra-sunglasses": {
@@ -6150,13 +6149,13 @@
       "status": "ok"
     },
     "ch-extra-sweatshirts": {
-      "last_checked_at": "2027-01-01T14:41:27+00:00",
-      "duration_seconds": 3.04,
-      "last_success_at": "2027-01-01T14:41:27+00:00",
+      "last_checked_at": "2027-01-01T14:56:39+00:00",
+      "duration_seconds": 3.05,
+      "last_success_at": "2027-01-01T14:56:39+00:00",
       "consecutive_failures": 0,
       "last_error": "",
       "alerted": false,
-      "actual_interval_seconds": 912.08,
+      "actual_interval_seconds": 912.52,
       "status": "ok"
     },
     "ch-extra-sweater": {
@@ -6230,13 +6229,13 @@
       "status": "ok"
     },
     "ch-extra-slippers": {
-      "last_checked_at": "2027-01-01T14:55:22+00:00",
-      "duration_seconds": 3.0,
+      "last_checked_at": "2027-01-01T14:56:11+00:00",
+      "duration_seconds": 2.99,
       "last_success_at": "2026-11-08T17:59:13+00:00",
-      "consecutive_failures": 60317,
+      "consecutive_failures": 60318,
       "last_error": "게시된 카테고리가 홈페이지로 이동했습니다. 기존 상품을 유지합니다",
       "alerted": true,
-      "actual_interval_seconds": 50.85,
+      "actual_interval_seconds": 49.0,
       "status": "ok"
     },
     "ch-extra-home": {
@@ -6260,23 +6259,23 @@
       "status": "ok"
     },
     "ch-extra-tie": {
-      "last_checked_at": "2027-01-01T14:41:30+00:00",
-      "duration_seconds": 3.01,
-      "last_success_at": "2027-01-01T14:41:30+00:00",
+      "last_checked_at": "2027-01-01T14:56:42+00:00",
+      "duration_seconds": 2.97,
+      "last_success_at": "2027-01-01T14:56:42+00:00",
       "consecutive_failures": 0,
       "last_error": "",
       "alerted": false,
-      "actual_interval_seconds": 912.1,
+      "actual_interval_seconds": 912.51,
       "status": "ok"
     },
     "variant-da7fa697bf3d5517": {
-      "last_checked_at": "2027-01-01T14:38:49+00:00",
-      "duration_seconds": 1.62,
-      "last_success_at": "2027-01-01T14:38:49+00:00",
+      "last_checked_at": "2027-01-01T14:56:36+00:00",
+      "duration_seconds": 3.0,
+      "last_success_at": "2027-01-01T14:56:36+00:00",
       "consecutive_failures": 0,
       "last_error": "",
       "alerted": false,
-      "actual_interval_seconds": 424.92,
+      "actual_interval_seconds": 479.46,
       "status": "ok"
     },
     "variant-ba1420e9b1d109d4": {
@@ -6450,23 +6449,23 @@
       "status": "ok"
     },
     "variant-5a79bb95615712a4": {
-      "last_checked_at": "2027-01-01T14:38:43+00:00",
+      "last_checked_at": "2027-01-01T14:56:30+00:00",
       "duration_seconds": 4.44,
-      "last_success_at": "2027-01-01T14:38:43+00:00",
+      "last_success_at": "2027-01-01T14:56:30+00:00",
       "consecutive_failures": 0,
       "last_error": "",
       "alerted": false,
-      "actual_interval_seconds": 462.79,
+      "actual_interval_seconds": 519.44,
       "status": "ok"
     },
     "variant-525ef4dddaa0d057": {
-      "last_checked_at": "2027-01-01T14:38:48+00:00",
-      "duration_seconds": 4.49,
-      "last_success_at": "2027-01-01T14:38:48+00:00",
+      "last_checked_at": "2027-01-01T14:56:33+00:00",
+      "duration_seconds": 3.0,
+      "last_success_at": "2027-01-01T14:56:33+00:00",
       "consecutive_failures": 0,
       "last_error": "",
       "alerted": false,
-      "actual_interval_seconds": 462.29,
+      "actual_interval_seconds": 519.45,
       "status": "ok"
     },
     "variant-d79f99f50c4e91e1": {
@@ -11355,7 +11354,7 @@
           "at": "2027-01-01T14:55:05+00:00"
         }
       ],
-      "source_first": true,
+      "source_first": false,
       "last_summary_at": "2027-01-01T14:54:15+00:00"
     }
   },
@@ -11379,7 +11378,7 @@
     "ch-extra-shirts": "2027-01-01T14:55:01+00:00",
     "ch-extra-hoodies": "2027-01-01T14:55:48+00:00",
     "ch-extra-sweatshirt": "2027-01-01T14:55:51+00:00",
-    "ch-extra-sweatshirts": "2027-01-01T14:41:24+00:00",
+    "ch-extra-sweatshirts": "2027-01-01T14:56:36+00:00",
     "ch-extra-sweater": "2027-01-01T14:42:12+00:00",
     "ch-extra-jacket": "2027-01-01T14:42:15+00:00",
     "ch-extra-denim": "2027-01-01T14:43:00+00:00",
@@ -11389,7 +11388,7 @@
     "ch-extra-boots": "2027-01-01T14:43:54+00:00",
     "ch-extra-home": "2027-01-01T14:44:40+00:00",
     "ch-extra-gloves": "2027-01-01T14:44:43+00:00",
-    "ch-extra-tie": "2027-01-01T14:41:27+00:00"
+    "ch-extra-tie": "2027-01-01T14:56:39+00:00"
   },
   "detail_next_new": false
 }
